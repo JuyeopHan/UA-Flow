@@ -1,0 +1,34 @@
+defaults:
+  - train_latent
+  - _self_
+
+save_every: 50
+
+# Training loop
+batch_size: 256
+lr: 0.0002
+
+# Data / latent model
+latent_cache_dir: /path/to/imagenet_latent_cache # important to reduce computation time
+output_dir: ./output_dir/imagenet128_latent_vanilla
+latent_scale_factor: 0.18215
+
+# Flow-matching variants
+flow_mode: vanilla
+
+# ODE / sampling (evaluation)
+fid_samples: 5000
+fid_samples_real: 50000
+eval_frequency: 50
+
+# Distributed
+world_size: 4
+nodes: 4
+local_rank: -1
+dist_on_itp: false
+dist_url: env://
+
+# Logging
+use_wandb: true
+wandb_project: uncertainty-flowmatching-imagenet128
+wandb_run_name: ImageNet128_Latent_Vanilla_GPU4_batch256_epochs900

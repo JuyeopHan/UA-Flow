@@ -1,0 +1,57 @@
+# Checkpoint and data
+checkpoint: /path/to/checkpoints/imagenet128_aleatoric/checkpoint.pth
+dataset: imagenet_128
+data_path: /path/to/imagenet
+allow_download: false
+
+# Sampling for metrics
+num_reference: 50000
+num_generated: 50000
+batch_size: 256
+num_workers: 4
+device: cuda
+seed: 0
+
+# ODE solver settings
+ode_method: heun2
+ode_nfe: 50
+edm_schedule: false
+use_lfm_sampler: false
+atol: 1e-5
+rtol: 1e-5
+# step_size: null
+
+# CFG settings
+cfg_settings:
+  - fixed:0.0
+autocast_dtype: bf16
+
+# Guidance sweep
+guidance_type: variance
+guidance_objectives:
+  - mean_variance
+  - mean_quadratic
+guidance_scales: [0, 10, 20, 30, 40, 50]
+guidance_intervals: [2]
+guidance_start_steps: [0]
+guidance_end_steps: [-1]
+min_time: 0.0
+max_time: 1.0
+sigma_threshold: 0.0
+clamp_guidance_norm: null
+
+# Metrics
+k_precision_recall: 3
+row_batch_size: 1000
+col_batch_size: 10000
+save_grids: false
+
+# Latent decoding
+use_autoencoder: true
+pretrained_autoencoder_ckpt: stabilityai/sd-vae-ft-mse
+latent_scale_factor: 0.18215
+latent_channels: 4
+latent_resolution: 16
+
+# Output
+output_dir: ./outputs/guidance_grid_metrics/${dataset}_aleatoric_method_${ode_method}_nfe_${ode_nfe}_${cfg_settings[0]}

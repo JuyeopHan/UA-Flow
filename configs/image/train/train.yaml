@@ -1,0 +1,71 @@
+defaults:
+  - _self_
+
+# Training loop
+batch_size: 32
+epochs: 921
+accum_iter: 1
+lr: 0.0001
+backbone_lr_scale: 1.0
+optimizer_betas: [0.9, 0.95]
+clip_grad_norm: null
+grad_warmup_steps: 0
+decay_lr: false
+class_drop_prob: 0.2
+skewed_timesteps: false
+edm_schedule: false
+use_ema: false
+
+# Data
+dataset: imagenet
+data_path: ./data/image_generation
+output_dir: ./output_dir
+num_workers: 10
+pin_mem: true
+
+# ODE / sampling
+ode_method: midpoint
+ode_options:
+  step_size: 0.01
+cfg_scale: 0.2
+fid_samples: 50000
+
+# Device
+device: cuda
+seed: 0
+resume: ""
+
+# Scheduling
+start_epoch: 0
+eval_only: false
+eval_frequency: 50
+compute_fid: false
+save_fid_samples: false
+test_run: false
+
+# Distributed
+nodes: 1
+world_size: 1
+local_rank: -1
+dist_on_itp: false
+dist_url: env://
+
+# Flow-matching variants
+flow_mode: vanilla
+loss_type: nll
+beta_nll_beta: 0.5
+hat_u_t_mode: stop_grad
+hat_warmup_steps: 0
+include_hat_term: false
+min_log_sigma: -7.0
+max_log_sigma: 5.0
+init_from_vanilla: null
+
+# Autocast
+autocast_dtype: none
+
+# Logging
+use_wandb: false
+wandb_project: uncertainty-flowmatching
+wandb_entity: null
+wandb_run_name: null

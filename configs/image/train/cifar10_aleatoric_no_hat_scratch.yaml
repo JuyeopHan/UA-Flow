@@ -1,0 +1,26 @@
+defaults:
+  - train
+  - _self_
+
+dataset: cifar10
+batch_size: 64
+accum_iter: 1
+eval_frequency: 200
+epochs: 1000
+class_drop_prob: 1.0
+cfg_scale: 0.0
+compute_fid: true
+ode_method: heun2
+ode_options:
+  nfe: 50
+use_ema: true
+edm_schedule: true
+skewed_timesteps: true
+use_wandb: true
+flow_mode: aleatoric
+loss_type: beta_nll
+beta_nll_beta: 1
+include_hat_term: false
+hat_u_t_mode: stop_grad
+output_dir: ./output_dir/aleatoric-GPU_2-batch_64-no_hat-beta_nll_1
+wandb_run_name: aleatoric-GPU_2-batch_64-no_nat-beta_nll_1

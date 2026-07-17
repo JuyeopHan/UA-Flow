@@ -1,0 +1,33 @@
+defaults:
+  - train
+  - _self_
+
+dataset: cifar10
+batch_size: 64
+accum_iter: 1
+nodes: 2
+eval_frequency: 50
+epochs: 100
+class_drop_prob: 1.0
+cfg_scale: 0.0
+ode_method: heun2
+ode_options:
+  nfe: 50
+use_ema: true
+edm_schedule: true
+skewed_timesteps: true
+use_wandb: true
+flow_mode: aleatoric
+init_from_vanilla: /path/to/checkpoints/cifar10_vanilla/checkpoint.pth
+loss_type: beta_nll
+beta_nll_beta: 1
+include_hat_term: true
+hat_u_t_mode: batch_expectation
+output_dir: ./output_dir/cifar10_aleatoric_finetune
+wandb_run_name: cifar10_aleatoric_finetune
+lr: 1e-5
+backbone_lr_scale: 0.1
+optimizer_betas: [0.9, 0.999]
+clip_grad_norm: 1.0
+compute_fid: true
+grad_warmup_steps: 10000

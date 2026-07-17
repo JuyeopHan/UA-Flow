@@ -1,0 +1,84 @@
+defaults:
+  - _self_
+
+# Training loop
+batch_size: 64
+epochs: 900
+accum_iter: 1
+lr: 0.0001
+backbone_lr_scale: 1.0
+optimizer_betas: [0.9, 0.999]
+clip_grad_norm: null
+grad_warmup_steps: 0
+decay_lr: false
+skewed_timesteps: false
+use_ema: true
+use_grad_checkpointing: false
+autocast_dtype: bf16
+
+# Data / latent model
+dataset: imagenet_128
+data_path: /path/to/imagenet/
+#latent_cache_dir: None
+image_size: 128
+vae_downsample_factor: 8
+latent_scale_factor: 0.18215
+pretrained_autoencoder_ckpt: stabilityai/sd-vae-ft-mse
+model_type: DiT-B/2
+label_dropout: 0.1
+num_classes: 1000
+output_dir: ./output_dir/imagenet128_latent_vanilla
+
+# Flow-matching variants
+flow_mode: vanilla
+loss_type: nll
+beta_nll_beta: 1.0
+hat_u_t_mode: batch_expectation
+hat_warmup_steps: 0
+include_hat_term: true
+min_log_sigma: -7.0
+max_log_sigma: 5.0
+init_from_vanilla: null
+use_separate_sigma_head: false
+
+# ODE / sampling (evaluation)
+ode_method: dopri5
+ode_options:
+  atol: 1e-5
+  rtol: 1e-5
+cfg_scale: 0.25
+fid_samples: 5000
+fid_samples_real: 50000
+eval_frequency: 50
+compute_fid: true
+use_lfm_sampler: false
+save_fid_samples: false
+edm_schedule: false
+
+# Device
+device: cuda
+seed: 123
+resume: ""
+
+# Scheduling / checkpoints
+start_epoch: 0
+save_every: 50
+eval_only: false
+test_run: false
+
+# Data loader
+num_workers: 8
+pin_mem: true
+
+# Distributed
+world_size: 1
+nodes: 1
+local_rank: -1
+dist_on_itp: false
+dist_url: env://
+
+# Logging
+use_wandb: false
+wandb_project: uncertainty-flowmatching
+wandb_entity: null
+wandb_run_name: null

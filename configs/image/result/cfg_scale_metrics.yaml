@@ -1,0 +1,39 @@
+defaults:
+  - _self_
+
+# Required
+run_dir: null
+cfg_scales: [0.0, 1.0, 2.0, 3.0, 4.0]
+
+# Checkpoint
+checkpoint: checkpoint.pth
+
+# Samples
+fid_samples: 10000
+real_samples: 50000
+
+# Data loading
+batch_size: 64
+num_workers: 8
+allow_download: false
+
+# Device selection
+device: null
+devices: null
+nodes: null
+
+# Solver overrides
+ode_method: null
+ode_options: null
+
+# Optional dataset overrides
+dataset: imagenet_128
+data_path: ./data/imagenet
+
+# Optional caching/output
+real_stats_path: null
+save_real_stats_path: null
+output: null
+
+# Reproducibility
+seed: 0

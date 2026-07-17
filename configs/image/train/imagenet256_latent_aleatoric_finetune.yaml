@@ -1,0 +1,57 @@
+defaults:
+  - train_latent
+  - _self_
+
+# Training loop
+batch_size: 128
+epochs: 100
+lr: 1e-5
+backbone_lr_scale: 1.0
+clip_grad_norm: 1.0
+grad_warmup_steps: 1000
+autocast_dtype: bf16
+
+# Data / latent model
+dataset: imagenet_256
+data_path: /path/to/imagenet/
+image_size: 256
+output_dir: ./output_dir/ImageNet${image_size}_Latent_${flow_mode}_batch${batch_size}_GPU${world_size}_Finetune_LFM
+latent_cache_dir: /path/to/imagenet_latent_256
+
+# Flow-matching variants
+flow_mode: aleatoric
+loss_type: beta_nll
+beta_nll_beta: 1.0
+cfg_scale: 0.25
+hat_u_t_mode: batch_expectation
+init_from_vanilla: /path/to/checkpoints/imagenet256_vanilla/model_875.pth
+use_separate_sigma_head: true
+
+# ODE / sampling (evaluation)
+eval_frequency: 10
+use_lfm_sampler: true
+
+# Device
+device: cuda
+seed: 123
+resume: ""
+
+# Scheduling / checkpoints
+save_every: 10
+eval_only: false
+test_run: false
+compute_fid: false
+
+# Data loader
+num_workers: 8
+pin_mem: true
+
+# Distributed
+world_size: 4
+nodes: 4
+local_rank: -1
+
+# Logging
+use_wandb: true
+wandb_project: uncertainty-flowmatching-imagenet${image_size}
+wandb_run_name: ImageNet${image_size}_Latent_${flow_mode}_batch${batch_size}_GPU${world_size}_Finetune_LFM

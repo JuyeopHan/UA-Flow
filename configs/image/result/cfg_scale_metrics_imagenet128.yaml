@@ -1,0 +1,54 @@
+defaults:
+  - _self_
+
+# Set run_dir to your training output directory and checkpoint filename.
+run_dir: /path/to/checkpoints/imagenet128_aleatoric
+checkpoint: checkpoint.pth
+
+# configure CFG sweep
+cfg_scales: [0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 2.0, 3.0, 4.0, 5.0]
+skip_fixed_cfg: false
+include_adaptive_cfg: true
+adaptive_cfg_scales: [0.0, 0.5, 1.0, 1.5, 1.75, 2.0, 2.25, 3.0, 4.0, 5.0]
+
+# sampling and reference counts
+fid_samples: 50000
+real_samples: 50000
+
+# optional precision/recall settings (set to null to disable)
+precision_recall_samples: 50000
+precision_recall_real_samples: 50000
+precision_recall_k: 3
+precision_recall_row_batch: 1000
+precision_recall_col_batch: 10000
+precision_recall_num_gpus: 1
+
+# dataset overrides
+dataset: imagenet_128
+data_path: /path/to/imagenet
+
+# sampling options
+ode_method: heun2
+ode_nfe: 50
+ode_options:
+  rtol: 1e-5
+  atol: 1e-5
+use_lfm_sampler: false
+use_autoencoder: true
+pretrained_autoencoder_ckpt: stabilityai/sd-vae-ft-mse
+latent_scale_factor: 0.18215
+latent_channels: 4
+latent_resolution: 16
+vae_downsample_factor: 8
+image_size: 128
+autocast_dtype: bf16
+
+# runtime
+batch_size: 256
+feature_batch_size: 1024
+num_workers: 4
+seed: 0
+allow_download: false
+
+# optional output
+output: ./outputs/cfg_scale_metrics/${dataset}_aleatoric_method_${ode_method}_nfe_${ode_nfe}

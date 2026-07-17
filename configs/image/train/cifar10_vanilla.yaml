@@ -1,0 +1,22 @@
+defaults:
+  - train
+  - _self_
+
+dataset: cifar10
+batch_size: 64
+accum_iter: 1
+eval_frequency: 200
+epochs: 1000
+class_drop_prob: 1.0
+cfg_scale: 0.0
+compute_fid: true
+ode_method: heun2
+ode_options:
+  nfe: 50
+use_ema: true
+edm_schedule: true
+skewed_timesteps: true
+use_wandb: true
+flow_mode: vanilla
+output_dir: ./output_dir/vanilla-GPU_2-batch_64
+wandb_run_name: vanilla-GPU_2-batch_64

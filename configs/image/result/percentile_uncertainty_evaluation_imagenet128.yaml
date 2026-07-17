@@ -1,0 +1,80 @@
+defaults:
+  - _self_
+
+# Checkpoint and data
+checkpoint: /path/to/checkpoints/imagenet128_aleatoric/checkpoint.pth
+dataset: imagenet_128
+data_path: /path/to/imagenet
+allow_download: false
+
+uncertainty_score_reduction: top10_sum
+
+# Caches
+reference_features: ./outputs/percentile/imagenet128/reference_features.pt
+generated_features: ./outputs/percentile/imagenet128/generated_features.pt
+uncertainty_cache: ./outputs/percentile/imagenet128/uncertainty.pt
+clip_variance_cache: ./outputs/percentile/imagenet128/clip_variance.pt
+
+# Sample counts
+num_reference: 50000
+num_generated: 100000
+
+# Uncertainty scoring
+filter_percents: [0.0, 10.0, 20.0, 30.0, 40.0, 50.0]
+
+# Batching
+feature_batch_size: 256
+generation_batch_size: 64
+num_workers: 4
+
+# ODE solver settings
+ode_method: heun2
+ode_nfe: 50
+edm_schedule: false
+use_lfm_sampler: false
+atol: 1e-5
+rtol: 1e-5
+step_size: 0.02
+
+# Latent decoding
+use_autoencoder: true
+pretrained_autoencoder_ckpt: stabilityai/sd-vae-ft-mse
+latent_scale_factor: 0.18215
+latent_channels: 4
+latent_resolution: 16
+vae_downsample_factor: 8
+image_size: 128
+autocast_dtype: bf16
+
+# Uncertainty propagation
+variance_propagation: euler
+covariance_mode: random_probes
+covariance_probe_samples: 1
+covariance_monte_carlo_samples: 10
+uncertainty_update_interval: 4
+
+# Runtime
+device: cuda
+dist_url: env://
+world_size: 1
+local_rank: -1
+dist_on_itp: false
+seed: 0
+output_dir: ./outputs/percentile/imagenet128
+
+# Precision/recall config
+knn_k: 3
+pr_row_batch: 25000
+pr_col_batch: 50000
+pr_num_gpus: 1
+
+# CLIP endpoint variance (set clip_model to enable, e.g. ViT-B/32)
+clip_model: null
+clip_cache_dir: null
+clip_batch_size: 16
+num_clip_samples: 10
+semantic_sigma_squared: 1.0e-3
+
+# Misc
+force_recompute: false
+note: ""
